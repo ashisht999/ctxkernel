@@ -83,17 +83,42 @@ that every prefix mutation throws away the KV cache.
 
 ## Measured
 
-`python examples/long_run.py` — 197 events, 95 tool calls:
+On 8 real Claude Code sessions (the author's own, 4 projects, 533 steps where the
+agent acted):
+
+| Measure | Result |
+|---|---|
+| raw history, average per step | 105.9k tokens |
+| with ctxkernel, average per step | 21.9k tokens, **79.4% smaller** |
+| evidence recall | **92.1%** |
+| steps that lost nothing | 78.8% |
+
+*Evidence recall*: of the names an action used (paths, symbols, numbers) that it
+could only have learned from earlier history, the share still in the context. No
+model is in the loop, so it is free and repeatable. It is also a proxy: it shows
+what was lost, not whether the agent would have acted the same. The write-ups,
+including what did not help, are in
+[research/](https://github.com/ashisht999/ctxkernel/tree/main/research).
+
+Score your own Claude Code logs. The eval is in this repo, not yet in the 0.1.0
+release on PyPI:
+
+```
+python -m ctxkernel.eval session.jsonl
+```
+
+A synthetic run saves more, but its mix of hot and cold reads is a guess, so treat
+that percentage as a shape rather than a measurement.
+`python examples/long_run.py`, 197 events, 95 tool calls:
 
 ```
 WITHOUT   182,160 tokens   91% of a 200k window
-WITH        4,237 tokens    2% of the window
-             97.7% saved
+WITH        6,903 tokens    3% of the window
+             96.2% saved
 ```
 
-Synthetic trace, so treat the percentage as a shape rather than a measurement.
-Run it on your own history instead — `ctxkernel.replay` imports an existing
-trace and returns the log-vs-context growth curve:
+`ctxkernel.replay` imports an existing trace and returns the log-vs-context growth
+curve:
 
 ```python
 from ctxkernel.replay import import_messages
@@ -149,10 +174,10 @@ token-saving mechanism into a cross-tenant read primitive.
 
 ## Status
 
-Alpha. Working and tested — 55 tests, no provider SDK required to run them.
+Alpha. Working and tested; no provider SDK is required to run the tests.
 
 Not built yet: cross-session anchored facts, structured retrieval, sub-agent
-frames, and the eval harness that would turn the token numbers into evidence
-about decision quality rather than cost.
+frames, and a second-tier eval that checks whether the agent would take the same
+next action, not only whether the names it needed were still there.
 
 Apache-2.0.
