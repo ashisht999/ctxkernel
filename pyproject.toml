@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ctxkernel"
-version = "0.1.0"
+version = "0.2.0"
 description = "A bounded view over an append-only event log, for agents that run long."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -24,6 +24,10 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ashisht999/ctxkernel"
+Issues = "https://github.com/ashisht999/ctxkernel/issues"
 
 [project.optional-dependencies]
 fast = ["xxhash>=3.4"]
