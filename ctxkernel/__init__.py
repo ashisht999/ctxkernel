@@ -37,7 +37,7 @@ from .predicates import Decision, Reason, decide
 from .store import BlobStore, SessionStore
 from .tokenizer import ApproxTokenizer, Tokenizer, default_tokenizer
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "ContextEngine",
